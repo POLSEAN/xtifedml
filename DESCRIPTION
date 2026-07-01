@@ -1,0 +1,26 @@
+Package: xtifedml
+Type: Package
+Title: Double Machine Learning for Static Panel Models with Interactive Fixed Effects
+Version: 0.1.2
+Date: 2026-07-01
+Authors@R: c(person("Binzhi", "Chen", role = "aut",
+             email = "Binzhi.Chen9@gmail.com",
+	     comment = (ORCID = "0000-0002-5094-7740")),
+      person("Annalivia", "Polselli", role = c("aut", "cre"),
+             email = "apolselli.econ@gmail.com",
+             comment = c(ORCID = "0009-0002-7579-7926")))
+Maintainer: Annalivia Polselli <apolselli.econ@gmail.com>
+Description: The 'xtifedml' package implements partially linear panel regression (PLPR) models with interactive fixed effects, high-dimensional confounding, exogenous treatment variable within the double machine learning framework. The package is used to estimate the structural parameter (treatment effect) in static panel data models with interactive fixed effects using the approaches established in Chen et al. (2026). 'xtifedml' is built on the object-oriented package 'DoubleML' (Bach et al., 2024) <doi:10.18637/jss.v108.i03> and 'xtdml' (Polselli, 2025) <arxiv.org/abs/2512.15965> using the 'mlr3' ecosystem.
+License: GPL-2 | GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: R6 (>= 2.4.1), data.table (>= 1.12.8),  mlr3 (>= 1.3.0), mlr3tuning (>= 1.5.0), 
+        mlr3learners (>= 0.13.0), mlr3misc (>= 0.19.0),
+        mvtnorm, utils, clusterGeneration, readstata13, magrittr, dplyr (>= 1.1.0), stats, 
+        MLmetrics, checkmate
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests: 
+    rpart,
+    mlr3pipelines,
+    bbotk (>= 1.8.0)
