@@ -24,3 +24,5 @@ Suggests:
     rpart,
     mlr3pipelines,
     bbotk (>= 1.8.0)
+URL: https://github.com/POLSEAN/xtifedml
+BugReports: https://github.com/POLSEAN/xtifedml/issues
