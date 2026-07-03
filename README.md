@@ -33,7 +33,7 @@ where
 - $Y_{it}$ is the outcome, $D_{it}$ the treatment, $X_{it}$ the high-dimensional covariates;
 - $\theta_0$ is the structural (causal) parameter to **estimate**;
 - $l_0$ and $m_0$ are (possibly nonlinear) nuisance functions to **learn** from the data;
-- $\lambda_i' f_t$, $\gamma_i' f_t$, and $ \Gamma_i' f_t $ are **interactive (factor-structures) fixed effects**, with unobserved individual loadings ${\lambda_i,\gamma_i, \Gamma_i}$
+- $\lambda_i' f_t$, $\gamma_i' f_t$, and $\Gamma_i' f_t$ are **interactive (factor-structures) fixed effects**, with unobserved individual loadings ${\lambda_i,\gamma_i, \Gamma_i}$
   interacted with unobserved common time factors $f_t$;
 - $U_{it}$, $V_{it}$, and $E_{it}$ are disturbances.
 
@@ -94,7 +94,7 @@ data <- make_plpr_data(n_obs = 100, t_per = 5, dim_x = 10, theta = 1,
 x_cols <- paste0("X", 1:10)
 
 # 2. Build the xtifedml data backend
-obj_xtifedml_data <- xtifedml_data_from_data_frame(
+obj_xtifedml_data <- xtifedml_data_df(
   data,
   x_cols   = x_cols,
   y_col    = "y",
@@ -158,29 +158,21 @@ After fitting, the main quantities are available as fields and methods on the `x
 | `xtifedml_data_df()`  | Wrapper that builds an `xtifedml_data` object directly from a `data.frame`.                 |
 | `make_plpr_data()`                 | Simulates panel data from a partially linear regression model with interactive fixed effects. |
 
-Full documentation is available via `?xtifedml_plr`, `?xtifedml_data_from_data_frame`, etc.
+Full documentation is available via `?xtifedml_plr`, `?xtifedml_data_df`, etc.
 
 ## Dependencies
 
 `xtifedml` requires `R (>= 3.5.0)` and imports `R6 (>= 2.4.1)`, `data.table (>= 1.12.8)`, `mlr3 (>= 1.3.0)`, `mlr3tuning (>= 1.5.0)`, `mlr3learners (>= 0.13.0)`, 
 `mlr3misc (>= 0.19.0)`, `mvtnorm`, `clusterGeneration`, `magrittr`, `dplyr`, `MLmetrics`, `checkmate`. Suggested: `rpart`, `mlr3pipelines`, `bbotk (>= 1.8.0)`.
 
-
-## Citation
-
-@article{...,
-  title   = {...},
-  author  = {...},
-  journal = {...},
-  year    = {...}
-}
-
-You can also generate an up-to-date entry from R with `citation("xtifedml")`.
-
 ## References
 
 - Bach, P., Chernozhukov, V., Kurz, M. S., Spindler, M., and Klaassen, S. (2024). DoubleML — An Object-Oriented Implementation of Double Machine Learning in R. *Journal of Statistical Software*, 108(3), 1–56. [doi:10.18637/jss.v108.i03](https://doi.org/10.18637/jss.v108.i03)
 - Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., and Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68.
 - Clarke S. P., and Polselli A., (2026). Double machine learning for static panel models with fixed effects, *The Econometrics Journal*, Volume 29, Issue 1, January 2026, Pages 69–86. <https://doi.org/10.1093/ectj/utaf011>
-
+- Polselli, A. (2025). xtdml: Double Machine Learning Estimation to Static Panel Data Models with Fixed Effects in R. arXiv preprint arXiv:2512.15965.
+- Rücker, M., Vogt, M., Linton, O., and Walsh, C. (2025). Estimation and inference in high-
+dimensional panel data models with interactive fixed effects. Quantitative Economics,
+16(4):1457–1509.
+  
 <!-- TODO: add the interactive-fixed-effects-specific reference(s) once available. -->
